@@ -4,34 +4,38 @@ import helmet from "helmet";
 import morgan from "morgan";
 
 import { corsOptions } from "./config/cors.js";
+import { connectDb } from "./config/db.js"; // <-- Import connectDb
 import { env } from "./config/env.js";
 
 import { errorHandler, notFound } from "./middleware/error.js";
 import { globalLimiter } from "./middleware/rateLimit.js";
 
 import routes from "./routes/index.js";
-// import { stripeWebhook } from "./routes/payments.routes.js";
 import stripeWebhookRoutes from "./routes/stripe-webhook.routes.js";
 
 export function createApp() {
   const app = express();
 
   app.disable("x-powered-by");
-  app.set("trust proxy", 1); // behind Render / Railway / Fly etc., so rate limits see the real client IP
+  app.set("trust proxy", 1);
 
   app.use(helmet());
-  app.use(cors(corsOptions)); // answers OPTIONS preflight requests too
+  app.use(cors(corsOptions));
   app.use(morgan(env.isProd ? "combined" : "dev"));
+
+  // Reconnect lazily on every request (cheap when already connected)
+  // Ensure MongoDB is connected on serverless cold starts
+  app.use(async (_req, _res, next) => {
+    try {
+      await connectDb();
+      next();
+    } catch (err) {
+      next(err);
+    }
+  });
 
   // 1. Stripe webhook: raw body required for signature verification.
   app.use("/payments/webhook", stripeWebhookRoutes);
-
-  // Stripe signs the RAW body, so this route must be registered BEFORE express.json().
-  //   app.post(
-  //     "/payments/webhook",
-  //     express.raw({ type: "application/json", limit: "1mb" }),
-  //     stripeWebhook,
-  //   );
 
   // 2. Security and request middleware
   app.use(express.json({ limit: "100kb" }));
@@ -51,16 +55,32 @@ export function createApp() {
   return app;
 }
 
-// import contentRoutes from "./routes/content.routes.js";
-// import serviceRoutes from "./routes/service.routes.js";
-// import bookingRoutes from "./routes/booking.routes.js";
-// import paymentRoutes from "./routes/payment.routes.js";
-// import adminRoutes from "./routes/admin.routes.js";
+// Create and default-export the app instance for Vercel
+const app = createApp();
 
-// app.use("/", contentRoutes);
-// app.use("/api", contentRoutes);
+export default app;
 
-// app.use("/services", serviceRoutes);
-// app.use("/bookings", bookingRoutes);
-// app.use("/payments", paymentRoutes);
-// app.use("/admin", adminRoutes);
+/*  // 5. Connection errors: drop the dead client, return 503, pass everything else on
+
+  app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (isMongoConnectionError(err)) {
+      resetDb();
+      res.status(503).json({
+        message: "Service temporarily unavailable. Please try again.",
+      });
+      return;
+    }
+    next(err);
+  });
+
+*/
+
+/* // error handler (last): drop a dead client so the next request reconnects
+
+  app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    if (err instanceof MongoTopologyClosedError) resetDb();
+    res
+      .status(500)
+      .json({ message: "Something went wrong. Please try again." });
+  });
+*/

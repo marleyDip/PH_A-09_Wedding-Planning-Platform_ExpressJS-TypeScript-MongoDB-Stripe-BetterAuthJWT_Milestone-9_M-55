@@ -27,7 +27,9 @@
     "check": "npm run typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "make-admin": "tsx scripts/make-admin.ts"
+    "make-admin": "tsx scripts/make-admin.ts",
+    "seed": "tsx scripts/seed-services.ts",
+    "db:indexes": "tsx scripts/create-indexes.ts"
   },
   "dependencies": {
     "cors": "^2.8.6",

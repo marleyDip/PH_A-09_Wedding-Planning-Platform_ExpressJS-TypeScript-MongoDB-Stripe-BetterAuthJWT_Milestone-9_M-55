@@ -1,12 +1,12 @@
+import type { Collection, Db, Filter, IndexDescription, WithId } from "mongodb";
 import { MongoClient, ObjectId } from "mongodb";
 
-import type { Collection, Db, Filter, IndexDescription, WithId } from "mongodb";
-
 import type { BookingStatus, ServiceStatus } from "./constants.js";
-
 import { env } from "./env.js";
 
-/* Document types */
+/* ================================
+   DOCUMENT TYPES
+================================ */
 export interface UserDoc {
   _id: ObjectId | string;
   name: string;
@@ -23,20 +23,16 @@ export interface UserDoc {
   updatedAt?: Date;
 }
 
-// Fields stored in a service document
 export interface ServiceFields {
-  // _id: ObjectId;
   vendorId: string;
   serviceName: string;
   category: string;
   description: string;
   price: number;
   priceType: string;
-  // priceType: "per day" | "per event" | "per package" | "per person";
   location: string;
   images: string[];
   status: ServiceStatus;
-  //  status: "pending" | "approved" | "rejected";
   isActive: boolean;
   rating: number;
   reviewCount: number;
@@ -45,12 +41,9 @@ export interface ServiceFields {
   reviewedAt?: Date;
 }
 
-// Complete MongoDB document, including _id
 export type ServiceDoc = WithId<ServiceFields>;
 
-// Fields stored in a booking document
 export interface BookingFields {
-  // _id: ObjectId;
   serviceId: string;
   vendorId: string;
   customerId: string;
@@ -63,7 +56,6 @@ export interface BookingFields {
   cancelledAt?: Date;
 }
 
-// Complete MongoDB document, including _id
 export type BookingDoc = WithId<BookingFields>;
 
 export interface TransactionDoc {
@@ -75,10 +67,13 @@ export interface TransactionDoc {
   stripeSessionId?: string;
   stripeInvoiceId?: string;
   stripeSubscriptionId?: string | null;
-  status: "paid" | "pending" | "failed" | "expired"; // string
+  status: "paid" | "pending" | "failed" | "expired";
   createdAt: Date;
 }
 
+/* ================================
+   INDEXES
+================================ */
 /**
  * Creates all required indexes.
  * Indexes are grouped by collection to minimize database commands.
@@ -145,7 +140,6 @@ async function createIndexes(database: Db): Promise<void> {
     },
   ];
 
-  // Create indexes concurrently, with one batch per collection.
   await Promise.all([
     services.createIndexes(serviceIndexes),
     bookings.createIndexes(bookingIndexes),
@@ -158,21 +152,39 @@ async function createIndexes(database: Db): Promise<void> {
 /* ================================
    DATABASE CONNECTION
 ================================ */
-let client: MongoClient | null = null;
-let db: Db | null = null;
-let connecting: Promise<Db> | null = null;
+/**
+ * Connection state is cached on globalThis so it survives module
+ * re-evaluation (hot reload locally, warm instances on Vercel).
+ */
+interface MongoState {
+  client: MongoClient | null;
+  db: Db | null;
+  connecting: Promise<Db> | null;
+}
+
+const g = globalThis as unknown as { _wedplanMongo?: MongoState };
+
+const state: MongoState = (g._wedplanMongo ??= {
+  client: null,
+  db: null,
+  connecting: null,
+});
 
 /**
  * Establishes a single shared MongoDB connection.
  * Concurrent calls reuse the same connection attempt.
  */
 export async function connectDb(): Promise<Db> {
-  if (db) return db;
-  if (connecting) return connecting;
+  if (state.db) return state.db;
+  if (state.connecting) return state.connecting;
 
   const attempt = (async (): Promise<Db> => {
     const mongoClient = new MongoClient(env.MONGODB_URI, {
       appName: "WedPlan API",
+      maxPoolSize: 10,
+      // 5s was tight for a Vercel cold start (DNS + TLS + replica set discovery)
+      serverSelectionTimeoutMS: 15_000,
+      connectTimeoutMS: 15_000,
     });
 
     try {
@@ -180,51 +192,59 @@ export async function connectDb(): Promise<Db> {
 
       const database = mongoClient.db(env.DB_NAME);
 
-      // Initialize indexes before making the database available.
-      await createIndexes(database);
+      // Skip index creation on Vercel cold starts to keep initial requests fast.
+      // Run `ensureIndexes()` from a script instead (see scripts/create-indexes.ts).
+      if (!process.env["VERCEL"]) {
+        await createIndexes(database);
+      }
 
-      client = mongoClient;
-      db = database;
+      state.client = mongoClient;
+      state.db = database;
 
       console.log(`MongoDB connected (${env.DB_NAME})`);
 
       return database;
     } catch (error) {
-      // Prevent connection leaks when initialization fails.
       await mongoClient.close().catch(() => undefined);
-
       throw error;
     }
   })();
 
-  connecting = attempt;
+  state.connecting = attempt;
 
   try {
     return await attempt;
   } finally {
-    if (connecting === attempt) {
-      connecting = null;
+    if (state.connecting === attempt) {
+      state.connecting = null;
     }
   }
+}
+
+/**
+ * Creates indexes on demand. Use this from a one-off script so the unique
+ * indexes exist in production even though they are skipped on Vercel.
+ */
+export async function ensureIndexes(): Promise<void> {
+  const database = await connectDb();
+  await createIndexes(database);
 }
 
 /**
  * Gracefully closes the MongoDB connection.
  */
 export async function closeDb(): Promise<void> {
-  // Wait for an ongoing connection attempt to finish.
-  const pending = connecting;
+  const pending = state.connecting;
 
   if (pending) {
     await pending.catch(() => undefined);
   }
 
-  const currentClient = client;
+  const currentClient = state.client;
 
-  // Clear references before closing.
-  client = null;
-  db = null;
-  connecting = null;
+  state.client = null;
+  state.db = null;
+  state.connecting = null;
 
   await currentClient?.close();
 
@@ -232,14 +252,51 @@ export async function closeDb(): Promise<void> {
 }
 
 /**
- * Returns the active database instance.
+ * Drops the cached connection so the next connectDb() call reconnects.
+ * Call this when a connection-level error is detected.
  */
-function getDb(): Db {
-  if (!db) {
+export function resetDb(): void {
+  const dead = state.client;
+  state.client = null;
+  state.db = null;
+  state.connecting = null;
+  void dead?.close().catch(() => undefined);
+}
+
+/**
+ * True for errors that mean the connection itself is broken
+ * (as opposed to a normal query or validation error).
+ */
+export function isMongoConnectionError(err: unknown): boolean {
+  const name = (err as { name?: string } | null)?.name ?? "";
+  return [
+    "MongoTopologyClosedError",
+    "MongoServerSelectionError",
+    "MongoNetworkError",
+    "MongoNetworkTimeoutError",
+  ].includes(name);
+}
+
+/**
+ * Returns the active MongoClient (needed by the Better Auth adapter).
+ */
+export function getClient(): MongoClient {
+  if (!state.client) {
     throw new Error("MongoDB is not connected. Call connectDb() first.");
   }
 
-  return db;
+  return state.client;
+}
+
+/**
+ * Returns the active database instance.
+ */
+function getDb(): Db {
+  if (!state.db) {
+    throw new Error("MongoDB is not connected. Call connectDb() first.");
+  }
+
+  return state.db;
 }
 
 /* ================================
@@ -267,6 +324,9 @@ export const cols = {
   },
 };
 
+/* ================================
+   HELPERS
+================================ */
 /**
  * Matches user IDs stored as either MongoDB ObjectId or string.
  */
@@ -281,11 +341,6 @@ export function userIdFilter(id: string): Filter<UserDoc> {
     _id: { $in: ids },
   };
 }
-
-/* const user = await cols.users.findOne(
-  userIdFilter("674abc123456789012345678")
-);
-*/
 
 /**
  * Returns IDs of active, unblocked vendor accounts.

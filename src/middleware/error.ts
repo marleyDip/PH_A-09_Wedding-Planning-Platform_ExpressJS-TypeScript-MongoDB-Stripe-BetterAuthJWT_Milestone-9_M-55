@@ -1,5 +1,6 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import { ZodError } from "zod";
+import { isMongoConnectionError, resetDb } from "../config/db.js";
 import { env } from "../config/env.js";
 import { ApiError } from "../utils/ApiError.js";
 
@@ -58,6 +59,20 @@ export const errorHandler: ErrorRequestHandler = (
     return;
   }
 
+  // Dead or unreachable MongoDB connection: drop the cached client so the
+  // next request reconnects, and tell the caller it's temporary.
+  if (isMongoConnectionError(err)) {
+    console.error("MongoDB connection error:", err);
+    resetDb();
+
+    res.set("Retry-After", "2").status(503).json({
+      message: "Service temporarily unavailable. Please try again.",
+      code: "DB_UNAVAILABLE",
+    });
+
+    return;
+  }
+
   // Safely inspect properties on unknown errors.
   const error =
     typeof err === "object" && err !== null
@@ -102,6 +117,16 @@ export const errorHandler: ErrorRequestHandler = (
     code: "INTERNAL",
   });
 };
+
+/*   const status = (err as { status?: unknown } | null)?.status;
+  if (typeof status === "number" && status >= 400 && status < 500) {
+    res.status(status).json({
+      message: err instanceof Error ? err.message : "Bad request.",
+      code: "BAD_REQUEST",
+    });
+    return;
+  }
+*/
 
 /* export const notFound: RequestHandler = (req, _res, next) => {
   next(

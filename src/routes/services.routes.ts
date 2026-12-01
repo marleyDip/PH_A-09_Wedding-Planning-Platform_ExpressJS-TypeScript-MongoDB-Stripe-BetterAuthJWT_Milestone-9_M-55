@@ -23,6 +23,8 @@ const router = Router();
 // GET /services
 router.get("/", getServices);
 
+// router.get("/:id", authenticate, getService);
+
 // GET /services/stats
 router.get("/stats", getServiceStats);
 

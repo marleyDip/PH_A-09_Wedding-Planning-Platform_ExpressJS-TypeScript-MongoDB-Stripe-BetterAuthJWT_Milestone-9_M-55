@@ -1,0 +1,194 @@
+[
+    {
+        "serviceName": "স্বপ্নছবি ওয়েডিং ফটোগ্রাফি",
+        "category": "Photography & Videography",
+        "description": "বিয়ের প্রতিটি আবেগঘন মুহূর্ত ধরে রাখে আমাদের দুইজন অভিজ্ঞ ফটোগ্রাফার। গায়ে হলুদ, বিয়ে ও বউভাত — পুরো দিনের কাভারেজসহ ৪০০টি সম্পাদিত ছবি ও একটি প্রিন্টেড অ্যালবাম।",
+        "price": 45000,
+        "priceType": "per event",
+        "location": "Dhaka",
+        "images": [
+            "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.8,
+        "reviewCount": 96
+    },
+    {
+        "serviceName": "চলচ্ছবি সিনেমাটিক ওয়েডিং ফিল্ম",
+        "category": "Photography & Videography",
+        "description": "সমুদ্রসৈকতে ড্রোন ও ৪কে ক্যামেরায় ধারণ করা সিনেমার মতো বিয়ের ভিডিও। ১০ মিনিটের হাইলাইট ফিল্ম ও পূর্ণাঙ্গ অনুষ্ঠানের ভিডিওসহ।",
+        "price": 70000,
+        "priceType": "per package",
+        "location": "Cox's Bazar",
+        "images": [
+            "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.9,
+        "reviewCount": 61
+    },
+    {
+        "serviceName": "বকুলতলা বাগানবাড়ি",
+        "category": "Wedding Venues",
+        "description": "চা-বাগানের সবুজ ঘেরা খোলা আকাশের নিচে বিয়ের আয়োজন। ৪০০ অতিথির আসন, মঞ্চ, আলোকসজ্জা ও বৃষ্টির জন্য আচ্ছাদিত বিকল্প জায়গা রয়েছে।",
+        "price": 180000,
+        "priceType": "per event",
+        "location": "Sylhet",
+        "images": [
+            "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.7,
+        "reviewCount": 74
+    },
+    {
+        "serviceName": "নীলাম্বরী লেকভিউ কনভেনশন সেন্টার",
+        "category": "Wedding Venues",
+        "description": "লেকের পাশে শীতাতপ নিয়ন্ত্রিত আধুনিক হল, ৬০০ অতিথির ধারণক্ষমতা। বিশাল মঞ্চ, কনের বিশ্রামকক্ষ, জেনারেটর ও পর্যাপ্ত পার্কিং সুবিধা।",
+        "price": 250000,
+        "priceType": "per event",
+        "location": "Dhaka",
+        "images": [
+            "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.6,
+        "reviewCount": 128
+    },
+    {
+        "serviceName": "ফুলঝুরি ডেকোরেশন",
+        "category": "Decoration & Florist",
+        "description": "তাজা ফুলে সাজানো মঞ্চ ও প্রবেশদ্বার, আপনার পছন্দের রঙে। ফুলের আইল, টেবিল সেন্টারপিস ও ছবি তোলার ব্যাকড্রপসহ সম্পূর্ণ সাজসজ্জা।",
+        "price": 60000,
+        "priceType": "per event",
+        "location": "Rajshahi",
+        "images": [
+            "https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.8,
+        "reviewCount": 82
+    },
+    {
+        "serviceName": "রজনীগন্ধা ফ্লোরাল স্টুডিও",
+        "category": "Decoration & Florist",
+        "description": "কনের তোড়া, বরের বুকের ফুল, গাড়ি সাজানো ও টেবিলের ফুল — মৌসুমি দেশি ফুলে তৈরি মার্জিত ফুলের ডিজাইন।",
+        "price": 35000,
+        "priceType": "per package",
+        "location": "Chattogram",
+        "images": [
+            "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.6,
+        "reviewCount": 58
+    },
+    {
+        "serviceName": "শাহী দস্তরখান ক্যাটারিং",
+        "category": "Catering Services",
+        "description": "ঐতিহ্যবাহী বাঙালি বিয়ের ভোজ: কাচ্চি-তেহারি, রোস্ট, কাবাব ও মিষ্টান্ন। প্রশিক্ষিত ইউনিফর্মধারী দলের পরিবেশনা, ন্যূনতম ১০০ অতিথি।",
+        "price": 850,
+        "priceType": "per person",
+        "location": "Khulna",
+        "images": [
+            "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.7,
+        "reviewCount": 133
+    },
+    {
+        "serviceName": "মেজবান বাড়ি ক্যাটারিং",
+        "category": "Catering Services",
+        "description": "চট্টগ্রামের স্বাদে মেজবানি গরুর মাংস, মুরগির রোস্ট ও লাইভ কাউন্টার, সঙ্গে ডেজার্ট স্টেশন। বড় আয়োজনের জন্য নির্ভরযোগ্য।",
+        "price": 1100,
+        "priceType": "per person",
+        "location": "Chattogram",
+        "images": [
+            "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.8,
+        "reviewCount": 67
+    },
+    {
+        "serviceName": "রূপসী ব্রাইডাল মেকওভার",
+        "category": "Makeup & Styling",
+        "description": "এইচডি ব্রাইডাল মেকআপ, চুলের সাজ ও শাড়ি পরানো, সঙ্গে ট্রায়াল সেশন। ত্বকবান্ধব ও দীর্ঘস্থায়ী প্রসাধনী ব্যবহার করা হয়।",
+        "price": 25000,
+        "priceType": "per package",
+        "location": "Cox's Bazar",
+        "images": [
+            "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.9,
+        "reviewCount": 88
+    },
+    {
+        "serviceName": "কাজলরেখা বিউটি ও মেহেদি",
+        "category": "Makeup & Styling",
+        "description": "কনের জন্য নকশাদার মেহেদি ও পার্টি মেকআপ। একই দিনে কনের পরিবারের সদস্যদের সাজেরও ব্যবস্থা আছে।",
+        "price": 15000,
+        "priceType": "per package",
+        "location": "Sylhet",
+        "images": [
+            "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.6,
+        "reviewCount": 52
+    },
+    {
+        "serviceName": "জামদানি মহল ব্রাইডাল বুটিক",
+        "category": "Wedding Fashion",
+        "description": "হাতে বোনা জামদানি, কাতান ও বেনারসি বিয়ের শাড়ির সংগ্রহ। মাপমতো ফিটিং ও অল্টারেশন বিনামূল্যে।",
+        "price": 55000,
+        "priceType": "per package",
+        "location": "Khulna",
+        "images": [
+            "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.8,
+        "reviewCount": 64
+    },
+    {
+        "serviceName": "রাজশাহী সিল্ক বিবাহ কালেকশন",
+        "category": "Wedding Fashion",
+        "description": "রাজশাহীর খাঁটি সিল্কের বিয়ের শাড়ি এবং বরের জন্য মানানসই শেরওয়ানি ও পাঞ্জাবি, অর্ডার অনুযায়ী তৈরি।",
+        "price": 48000,
+        "priceType": "per package",
+        "location": "Rajshahi",
+        "images": [
+            "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "status": "approved",
+        "isActive": true,
+        "rating": 4.7,
+        "reviewCount": 57
+    }
+]
